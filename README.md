@@ -144,7 +144,12 @@ Server running on http://localhost:5000
 
 #### 🐍 Option B: Python + FastAPI backend (port 8000)
 
-Open a **new terminal**:
+Open a **new terminal** and copy the block for **your terminal**. The activate command is different in each one.
+
+> 🔎 **Which terminal am I in?** Git Bash shows `$`, PowerShell shows `PS C:\...>`, and CMD shows `C:\...>`.
+
+<details open>
+<summary><b>🪟 Windows: Git Bash</b></summary>
 
 ```bash
 cd server-python
@@ -152,12 +157,75 @@ cd server-python
 # 1. Create a virtual environment (first time only)
 python -m venv .venv
 
-# 2. Activate it
-#    Windows (PowerShell / CMD):
-.venv\Scripts\activate
-#    Windows (Git Bash):
+# 2. Activate it (forward slashes + "source")
 source .venv/Scripts/activate
-#    macOS / Linux:
+
+# 3. Install dependencies (first time only)
+pip install -r requirements.txt
+
+# 4. Start the server
+uvicorn main:app --reload --port 8000
+```
+
+> ⚠️ Don't use `.venv\Scripts\activate` in Git Bash. Bash removes the `\` characters, so you get `bash: .venvScriptsactivate: command not found`.
+
+</details>
+
+<details>
+<summary><b>🪟 Windows: PowerShell</b></summary>
+
+```powershell
+cd server-python
+
+# 1. Create a virtual environment (first time only)
+python -m venv .venv
+
+# 2. Activate it
+.venv\Scripts\Activate.ps1
+
+# 3. Install dependencies (first time only)
+pip install -r requirements.txt
+
+# 4. Start the server
+uvicorn main:app --reload --port 8000
+```
+
+> ⚠️ If activation fails with *"running scripts is disabled"*, run this once:
+> `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
+
+</details>
+
+<details>
+<summary><b>🪟 Windows: Command Prompt (CMD)</b></summary>
+
+```bat
+cd server-python
+
+:: 1. Create a virtual environment (first time only)
+python -m venv .venv
+
+:: 2. Activate it
+.venv\Scripts\activate.bat
+
+:: 3. Install dependencies (first time only)
+pip install -r requirements.txt
+
+:: 4. Start the server
+uvicorn main:app --reload --port 8000
+```
+
+</details>
+
+<details>
+<summary><b>🍎 macOS / 🐧 Linux</b></summary>
+
+```bash
+cd server-python
+
+# 1. Create a virtual environment (first time only)
+python3 -m venv .venv
+
+# 2. Activate it
 source .venv/bin/activate
 
 # 3. Install dependencies (first time only)
@@ -167,6 +235,12 @@ pip install -r requirements.txt
 uvicorn main:app --reload --port 8000
 ```
 
+</details>
+
+✅ Once it's activated, `(.venv)` appears at the start of your prompt. Type `deactivate` when you want to leave the environment.
+
+**Next time**, skip steps 1 and 3. Just run `cd server-python`, activate, and start `uvicorn`.
+
 You should see:
 
 ```
@@ -174,9 +248,6 @@ Uvicorn running on http://127.0.0.1:8000
 ```
 
 > 📘 FastAPI creates interactive API docs for you at **http://localhost:8000/docs**
-
-> ⚠️ On Windows PowerShell, if activation fails with *"running scripts is disabled"*, run this once:
-> `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
 
 ---
 
@@ -285,6 +356,9 @@ To change the **default** model, edit:
 | **Port already in use** | Stop the other process on that port (5000, 8000 or 5173), or change the port in `server.js`, in the `uvicorn --port` command, or in `vite.config.js` |
 | **macOS: port 5000 is busy** | AirPlay Receiver uses port 5000. Turn it off in System Settings → General → AirDrop & Handoff, or use the Python backend |
 | **`uvicorn` command not found** | Activate the virtual environment first (Step 3, Option B) |
+| **`bash: .venvScriptsactivate: command not found`** | You're in Git Bash. Use `source .venv/Scripts/activate` (forward slashes) |
+| **`No such file or directory` when activating** | The `.venv` folder doesn't exist yet (it isn't on GitHub). Run `python -m venv .venv` first |
+| **`python: command not found` (Git Bash)** | Try `py -m venv .venv`, or reinstall Python with **"Add python.exe to PATH"** ticked |
 | **Old chats disappeared** | Chats are saved in the browser. A different browser, private mode, or clearing site data will show an empty list. |
 
 ---
